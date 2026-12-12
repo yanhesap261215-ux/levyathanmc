@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Levyathan Network - Minecraft sunucu ağı. Oyun modları, kurallar ve başvuru merkezi.">
+<title>Levyathan Network | Minecraft</title>
+<style>
+:root{--bg:#080b14;--panel:#101626;--panel2:#151e31;--line:rgba(160,180,255,.14);--text:#f3f6ff;--muted:#9ba8c4;--blue:#55c7ff;--purple:#9b7bff;--green:#52e0a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#1d2850 0,transparent 48%),var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.7px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));color:#08101c;font-weight:1000;box-shadow:0 0 28px #6a9dff55}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700}
+.links{display:flex;gap:23px;align-items:center;color:var(--muted);font-size:14px}
+.links a:hover{color:white}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 17px;background:var(--panel2);color:var(--text);font-weight:750;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:#79cfff88}
+.btn.primary{border:0;color:#07101c;background:linear-gradient(110deg,var(--blue),#9b91ff);box-shadow:0 8px 28px #649dff30}
+.menu{display:none}
+.hero{padding:94px 0 76px;text-align:center;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #73cfff44;background:#16243a99;color:#a9e4ff;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(44px,8vw,86px);line-height:1.02;letter-spacing:-4px;margin:23px 0 18px;font-weight:1000}
+.gradient{background:linear-gradient(100deg,#fff 15%,#7edbff 52%,#a995ff 90%);background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:0 auto 28px;color:var(--muted);font-size:17px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.serverbar{margin:42px auto 0;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:#111a2bcc;border:1px solid var(--line);border-radius:16px;padding:14px 18px;width:max-content;max-width:100%}
+.ip{font-family:ui-monospace,monospace;color:var(--blue);font-weight:900;letter-spacing:.3px}
+.online{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
+.online b{color:var(--green)}
+.section{padding:68px 0}
+.section-head{text-align:center;margin-bottom:30px}
+.kicker{color:var(--blue);font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.2px;margin:7px 0}
+.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#141d30,#0e1422);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 12px 40px #0002}
+.card-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#55c7ff25,#9b7bff35);border:1px solid #80baff30;font-size:22px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:14px}
+.tag{display:inline-block;margin-top:15px;color:#a8ddff;background:#55c7ff13;border:1px solid #55c7ff30;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rule{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0}
+.rule-num{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#55c7ff18;color:var(--blue);font-weight:900}
+.rule strong{display:block;margin-bottom:2px}
+.rule span{font-size:13px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{text-align:center;padding:22px;background:#111a2b;border:1px solid var(--line);border-radius:16px}
+.stat b{display:block;font-size:30px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.form-card{background:linear-gradient(145deg,#17213a,#101626);border:1px solid var(--line);border-radius:18px;padding:22px}
+.form-card .btn{width:100%;margin-top:17px}
+.form-card p{color:var(--muted);font-size:13px;margin-top:5px}
+.form-area{margin-top:22px;display:none}
+.form-area.open{display:block}
+.form-box{max-width:760px;margin:auto;background:#111a2b;border:1px solid var(--line);border-radius:18px;padding:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#c4cde0;font-weight:750}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#090f1c;color:white;padding:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical}
+.notice{font-size:12px;color:var(--muted);margin:12px 0}
+.success{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#153b2c;color:#a8ffd1;font-size:13px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer b{color:white}
+@media(max-width:800px){.links{display:none}.menu{display:inline-flex}.grid,.forms{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding:70px 0 55px}h1{letter-spacing:-2px}.stat-grid{gap:8px}.stat{padding:15px 8px}.stat b{font-size:24px}}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.serverbar{gap:10px}.online{border:0;padding:0}.nav{min-height:66px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#top"><span class="logo">L</span><span>LEVYATHAN<small>NETWORK</small></span></a>
+<nav class="links"><a href="#modlar">Oyun Modları</a><a href="#kurallar">Kurallar</a><a href="#basarilar">Başarılar</a><a href="#basvuru">Başvuru Merkezi</a></nav>
+<a class="btn primary menu" href="#basvuru">Başvurular</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="container">
+<div class="eyebrow"><span class="pulse"></span> LEVYATHAN NETWORK'E HOŞ GELDİN</div>
+<h1><span class="gradient">SINIRLARI</span><br>KEŞFET.</h1>
+<p>Macera burada başlıyor. Arkadaşlarınla rekabet et, kendi hikâyeni yaz ve Levyathan dünyasında yerini al.</p>
+<div class="actions"><a class="btn primary" href="#modlar">Dünyayı keşfet&nbsp; ↗</a><a class="btn" href="#kurallar">Sunucu kuralları</a></div>
+<div class="serverbar"><span>☄</span><span class="ip" id="serverIp">oyna.levyathan.ch</span><button class="btn primary" id="copyBtn" type="button">IP Kopyala</button><span class="online">Sunucu: <b>Levyathan</b></span></div>
+<p id="copyFeedback" style="font-size:12px;margin-top:9px;min-height:18px"></p>
+</div></section>
+
+<section class="section" id="modlar"><div class="container">
+<div class="section-head"><div class="kicker">SENİN MACERAN</div><h2>Oyun Modları</h2><p>Tarzını seç, mücadeleye katıl.</p></div>
+<div class="grid">
+<article class="card"><div class="card-icon">⚔️</div><h3>UnstableSMP</h3><p>Hayatta kal, geliş, ittifaklar kur ve kendi hikâyeni oluştur.</p><span class="tag">SURVIVAL</span></article>
+<article class="card"><div class="card-icon">🏹</div><h3>KitPvP</h3><p>Kitini seç, yeteneklerini göster ve arenada mücadele et.</p><span class="tag">PVP</span></article>
+<article class="card"><div class="card-icon">☁️</div><h3>Pillars</h3><p>Gökyüzünde rekabet et. Stratejini belirle ve zirveye ulaş.</p><span class="tag">MINIGAME</span></article>
+</div></div></section>
+
+<section class="section" id="kurallar"><div class="container">
+<div class="section-head"><div class="kicker">ADİL OYUN, GÜÇLÜ TOPLULUK</div><h2>Sunucu Kuralları</h2><p>Herkes için eğlenceli ve güvenli bir oyun ortamı.</p></div>
+<div class="two">
+<div class="card">
+<div class="rule"><b class="rule-num">01</b><div><strong>Saygılı ol</strong><span>Oyunculara ve yetkili ekibine karşı saygılı davran.</span></div></div>
+<div class="rule"><b class="rule-num">02</b><div><strong>Hile kullanma</strong><span>Haksız avantaj sağlayan hile ve üçüncü taraf araçları kullanma.</span></div></div>
+<div class="rule"><b class="rule-num">03</b><div><strong>Reklam yapma</strong><span>İzinsiz sunucu, site veya topluluk reklamı paylaşma.</span></div></div>
+<div class="rule"><b class="rule-num">04</b><div><strong>Rahatsız etme</strong><span>Tehdit, taciz, spam ve sohbeti bozacak davranışlardan kaçın.</span></div></div>
+</div>
+<div class="card">
+<div class="rule"><b class="rule-num">05</b><div><strong>Bugları kötüye kullanma</strong><span>Bulduğun açıkları yetkililere bildir; avantaj için kullanma.</span></div></div>
+<div class="rule"><b class="rule-num">06</b><div><strong>Yetkili taklit etme</strong><span>Başka oyuncuları yanıltacak şekilde yetkili gibi davranma.</span></div></div>
+<div class="rule"><b class="rule-num">07</b><div><strong>Kişisel bilgileri koru</strong><span>Kendinin veya başkasının özel bilgilerini paylaşma.</span></div></div>
+<div class="rule"><b class="rule-num">08</b><div><strong>Yetkili kararlarına uy</strong><span>İtirazlarını uygun kanallardan ve saygılı biçimde ilet.</span></div></div>
+</div>
+</div><p class="notice">Not: Bu kurallar başlangıç taslağıdır. Sunucunun resmî ceza sistemi ve güncel kuralları yönetim tarafından kesinleştirilmelidir.</p>
+</div></section>
+
+<section class="section" id="basarilar"><div class="container">
+<div class="section-head"><div class="kicker">BİRLİKTE DAHA İLERİ</div><h2>Levyathan Başarıları</h2><p>Topluluğun büyümesiyle yeni hedefler bizi bekliyor.</p></div>
+<div class="stat-grid"><div class="stat"><b>3</b><span>Oyun modu</span></div><div class="stat"><b>7/24</b><span>Macera hedefi</span></div><div class="stat"><b>∞</b><span>Yeni hikâyeler</span></div></div>
+<p class="notice" style="text-align:center">Gerçek oyuncu, çevrimiçi ve başarı istatistikleri henüz sunucu bağlantısı yapılmadığı için otomatik gösterilmez.</p>
+</div></section>
+
+<section class="section" id="basvuru"><div class="container">
+<div class="section-head"><div class="kicker">TOPLULUĞUN BİR PARÇASI OL</div><h2>Başvuru Merkezi</h2><p>Ekibe katıl, içerik üret veya topluluğun güvenliğine katkıda bulun.</p></div>
+<div class="forms">
+<article class="form-card"><div class="card-icon">🛡️</div><h3>Yetkili Başvurusu</h3><p>Levyathan ekibinde görev almak için başvurunu hazırla.</p><button class="btn primary" data-form="staff">Başvuru yap →</button></article>
+<article class="form-card"><div class="card-icon">🎥</div><h3>Medya Başvurusu</h3><p>YouTube veya diğer platformlarda içerik üretiyor musun? Bize ulaş.</p><button class="btn primary" data-form="media">Başvuru yap →</button></article>
+<article class="form-card"><div class="card-icon">🚩</div><h3>Oyuncu Raporlama</h3><p>Kuralları ihlal eden bir oyuncuyu ekibe bildir.</p><button class="btn primary" data-form="report">Oyuncuyu bildir →</button></article>
+</div>
+<div class="form-area" id="formArea"><div class="form-box">
+<h3 id="formTitle">Başvuru</h3><p class="muted" id="formDesc" style="font-size:13px;margin:4px 0 18px"></p>
+<form id="applicationForm"><div class="form-grid" id="dynamicFields"></div>
+<p class="notice">Bu sayfa şu anda tasarım önizlemesidir. Form bilgileri sunucuya gönderilmez ve kaydedilmez. Gerçek başvuru almak için güvenli bir form servisi veya backend bağlanmalıdır.</p>
+<button class="btn primary" type="submit">Formu kontrol et</button><div class="success" id="successMsg">Form alanları dolduruldu. Gerçek gönderim için siteye form altyapısı bağlanmalı.</div>
+</form></div></div>
+</div></section>
+</main>
+<footer><div class="container footer"><div><b>LEVYATHAN NETWORK</b><br>oyna.levyathan.ch</div><div><a href="https://www.youtube.com/@BnLumis" target="_blank" rel="noopener noreferrer">YouTube: @BnLumis</a><br><span>© <span id="year"></span> Levyathan. Tüm hakları saklıdır.</span></div></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#serverIp').textContent);$('#copyFeedback').textContent='Sunucu IP adresi kopyalandı!';}catch(e){$('#copyFeedback').textContent='IP adresi: oyna.levyathan.ch';}});
+const forms={
+staff:{title:'Yetkili Başvurusu',desc:'Lütfen kendin ve deneyimin hakkında bilgi ver.',fields:[['Adın / Oyuncu adın','text','Oyuncu adın'],['Yaşın','number','Yaşın'],['Discord kullanıcı adın','text','Discord adın'],['Daha önce yetkili oldun mu?','text','Kısaca deneyimin'],['Neden ekibe katılmak istiyorsun?','textarea','Kendini tanıt ve açıklamanı yaz']]},
+media:{title:'Medya Başvurusu',desc:'İçerik kanalını ve üretim tarzını bizimle paylaş.',fields:[['Adın / Oyuncu adın','text','Oyuncu adın'],['Platform','select','YouTube,TikTok,Twitch,Diğer'],['Kanal bağlantın','url','https://'],['Takipçi sayın','text','Yaklaşık sayı'],['İçerik planın','textarea','Levyathan için ne tür içerik üreteceksin?']]},
+report:{title:'Oyuncu Raporlama',desc:'Raporunu incelenebilmesi için açık ve doğru bilgilerle doldur.',fields:[['Raporlanan oyuncu','text','Oyuncu adı'],['Olay türü','select','Hile,Küfür / hakaret,Reklam,Taciz,Diğer'],['Olayın gerçekleştiği mod','select','UnstableSMP,KitPvP,Pillars,Diğer'],['Kanıt bağlantısı (varsa)','url','https://'],['Olay açıklaması','textarea','Ne yaşandı? Ne zaman oldu?']]}}
+document.querySelectorAll('[data-form]').forEach(btn=>btn.addEventListener('click',()=>{const f=forms[btn.dataset.form];$('#formTitle').textContent=f.title;$('#formDesc').textContent=f.desc;$('#successMsg').style.display='none';$('#dynamicFields').innerHTML='';f.fields.forEach(([label,type,placeholder])=>{const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');const lab=document.createElement('label');lab.textContent=label;let input;if(type==='textarea'){input=document.createElement('textarea');input.placeholder=placeholder;}else if(type==='select'){input=document.createElement('select');const first=document.createElement('option');first.value='';first.textContent='Seçiniz';input.append(first);placeholder.split(',').forEach(v=>{const o=document.createElement('option');o.textContent=v;o.value=v;input.append(o);});}else{input=document.createElement('input');input.type=type;input.placeholder=placeholder;if(type==='number'){input.min='13';input.max='99';}}input.required=true;wrap.append(lab,input);$('#dynamicFields').append(wrap);});$('#formArea').classList.add('open');$('#formArea').scrollIntoView({behavior:'smooth',block:'start'});}));
+$('#applicationForm').addEventListener('submit',e=>{e.preventDefault();$('#successMsg').style.display='block';});
+</script>
+</body>
+  </html>
